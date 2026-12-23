@@ -1,0 +1,24 @@
+name = "mldsa"
+version = "0.1.0"
+defaultTargets = ["MLDSA", "mldsa"]
+testDriver = "tests"
+
+[[lean_lib]]
+name = "MLDSA"
+
+[[lean_lib]]
+name = "Tests"
+
+[[lean_exe]]
+name = "mldsa"
+root = "Main"
+
+[[lean_exe]]
+name = "tests"
+root = "Tests.Main"
+
+# Downloads the NIST ACVP test vectors (`make gen_acvp_vectors`).
+[[lean_exe]]
+name = "fetch_acvp"
+srcDir = "scripts"
+root = "FetchACVP"
